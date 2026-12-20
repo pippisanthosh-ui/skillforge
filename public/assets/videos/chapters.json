@@ -1,0 +1,61 @@
+{
+  "totalDurationSec": 87.1,
+  "chapters": [
+    {
+      "id": "step1",
+      "index": 1,
+      "title": "Teacher Setup & Invited Roster",
+      "caption": "Step 1: Teacher enters any email (Gmail/college), chooses a class password, generates one login URL, and invites particular members only.",
+      "startSec": 0,
+      "endSec": 13.2
+    },
+    {
+      "id": "step2",
+      "index": 2,
+      "title": "Unified Login, Face Scan & 1-Device Lock",
+      "caption": "Step 2: Invited members sign in with webcam face scan, locking login to 1 device ID so uninvited users or a 2nd device are blocked.",
+      "startSec": 13.2,
+      "endSec": 26.93
+    },
+    {
+      "id": "step3",
+      "index": 3,
+      "title": "Live Class Section · All Members Grid",
+      "caption": "Step 3: Teacher and every joined student see each other on live video tiles simultaneously, spotlight speakers, and check roll call.",
+      "startSec": 26.93,
+      "endSec": 39.15
+    },
+    {
+      "id": "step4",
+      "index": 4,
+      "title": "Live Class Teaching & Screen Share",
+      "caption": "Step 4: Live Class Section — Teacher shares desktop screen and whiteboard explaining Deadlock Avoidance while students watch live.",
+      "startSec": 39.15,
+      "endSec": 52.08
+    },
+    {
+      "id": "step5",
+      "index": 5,
+      "title": "Doubts, Chat Box & Breakout Rooms",
+      "caption": "Step 5: Students raise hands and tag doubts in chat while the teacher splits the class into breakout rooms and resolves doubts live.",
+      "startSec": 52.08,
+      "endSec": 65.05
+    },
+    {
+      "id": "step6",
+      "index": 6,
+      "title": "6-Stage Meeting Workflow Timeline",
+      "caption": "Step 6: Everyone follows the 6-stage meeting workflow from A/V Check and Agenda to Q&A and Action Items.",
+      "startSec": 65.05,
+      "endSec": 75.28
+    },
+    {
+      "id": "step7",
+      "index": 7,
+      "title": "End Class & Email Summary Report",
+      "caption": "Step 7: Clicking End Class locks the room and sends Present/Absent members, doubts, and chat transcript to the teacher email.",
+      "startSec": 75.28,
+      "endSec": 87.1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ClassGuard",
+  "description": "Protected classroom URL generator, student roster manager, facial verification portal, and live attendance log.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "display-capture"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
+

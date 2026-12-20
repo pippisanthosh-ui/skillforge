@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Universal AI Tool</title>
+<meta name="claude:search" content="Universal AI Tool is a three-tab workspace: an AI assistant with app/website scaffold generator and API key maker, a health helper with symptom triage, budget hospital finder and a 108 emergency button, and a lab report checker. Similar to a symptom checker plus an AI chat tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf9f5;--card:#ffffff;--tx:#141413;--mut:#73726c;--bd:#e8e6dc;--soft:#f0eee6;--acc:#c96442;--acc2:#d97757;--rose:#b3261e;--rosebg:#fdf0ee;--code:#262624;--codetx:#e8e6dc;
+box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a09f97;--bd:#43433f;--soft:#3a3a37;--rosebg:#3a2321;--code:#1a1a19}}
+:root[data-theme="dark"]{--bg:#262624;--card:#30302e;--tx:#faf9f5;--mut:#a09f97;--bd:#43433f;--soft:#3a3a37;--rosebg:#3a2321;--code:#1a1a19}
+html{color-scheme:light dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 16px 210px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);text-align:center;padding:calc(14px + env(safe-area-inset-top,0px)) 0 12px;font:400 19px ui-serif,Georgia,serif}
+.w{max-width:640px;margin:0 auto}
+#empty{text-align:center;padding:48px 0 16px}
+.logo{color:var(--acc2);font-size:40px;line-height:1}
+#empty h1{margin:10px 0 0;font:400 30px/1.2 ui-serif,Georgia,serif}
+.u{width:fit-content;max-width:85%;margin:16px 0 16px auto;background:var(--soft);border-radius:20px;padding:10px 16px;white-space:pre-wrap;word-break:break-word}
+.a{margin:8px 0 20px;white-space:pre-wrap;word-break:break-word}
+.comp{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));padding:0 12px;z-index:6}
+.box{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:14px 14px 10px;box-shadow:0 4px 24px rgba(20,20,19,.12)}
+.box textarea{border:0;background:none;padding:2px 6px;max-height:120px;box-shadow:none!important;font-size:17px}
+.bar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:26px;line-height:1;color:var(--tx);cursor:pointer;border:0}
+.pill{background:var(--soft);border-radius:21px;padding:10px 16px;font-size:14px}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--tx);color:var(--bg);display:grid;place-items:center;cursor:pointer;margin-left:auto}
+.send:disabled{opacity:.35}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--bg);border-top:1px solid var(--bd);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav .in{max-width:640px;margin:0 auto;display:flex;justify-content:space-around}
+.nav button{border:0;background:none;color:var(--mut);padding:10px 30px;border-radius:24px;display:grid;place-items:center;cursor:pointer}
+.nav button.on{background:var(--soft);color:var(--tx)}
+.nav svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;display:grid;gap:14px;box-shadow:0 2px 10px rgba(20,20,19,.05)}
+h2{font:400 19px/1.3 ui-serif,Georgia,serif;margin:0}p{margin:0;color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,textarea{width:100%;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:12px 14px;font:inherit;outline:none}
+textarea{resize:none}
+input:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(217,119,87,.18)}
+.btn{border:0;background:var(--acc);color:#fff;font:500 15px system-ui,sans-serif;border-radius:12px;padding:12px 18px;cursor:pointer}
+.btn:active{background:#b5573a}.btn.full{width:100%}.btn.alt{background:var(--soft);color:var(--tx)}.btn:disabled{opacity:.5}
+.sos{display:block;text-align:center;text-decoration:none;background:var(--rose);color:#fff;font:600 16px system-ui,sans-serif;border-radius:12px;padding:14px}
+.alert{background:var(--rosebg);border:1px solid var(--rose);border-radius:16px;padding:14px;display:grid;gap:10px}
+.out{display:grid;gap:10px}.card{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:4px;text-align:left}
+.tag{display:block;text-align:center;font-size:12px;font-weight:600;color:var(--mut);margin:0 0 8px}
+.HIGH,.LOW{color:var(--rose)}.NORMAL{color:#2f7d4f}
+pre{background:var(--code);color:var(--codetx);padding:12px;border-radius:12px;overflow-x:auto;font-size:12px;margin:0;white-space:pre-wrap;word-break:break-word}
+details summary{cursor:pointer;font-weight:500}
+.hide{display:none!important}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hempty{text-align:center;padding:36px 0 12px}
+#hempty h1{margin:10px 0 0;font:400 30px/1.2 ui-serif,Georgia,serif}
+.a .card,.a .alert{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top">Universal AI Tool</div>
+<div class="w">
+<section id="ai">
+<div id="empty"><div class="logo">✻</div><h1>How can I help?</h1>
+<details class="card" style="margin-top:28px"><summary>Developer key</summary>
+<div class="row" style="margin-top:8px"><input id="key" readonly placeholder="Tap Generate" style="flex:1;font-family:monospace;font-size:12px"><button class="btn alt" id="mk">Generate</button><button class="btn alt" id="cp">Copy</button></div></details></div>
+<div id="aiout"></div>
+</section>
+<section class="hide" id="health">
+<div class="alert" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><h2>Emergency</h2><a class="sos" href="tel:108" target="_top" style="padding:10px 18px">Call 108 now</a></div></div>
+<details class="card"><summary>Age and allergies (optional)</summary><div class="g2" style="margin-top:8px"><input id="age" type="number" min="0" placeholder="Age"><input id="alg" placeholder="Medicine allergies"></div></details>
+<div class="g2" style="margin-top:10px"><label class="btn alt" style="text-align:center">Upload hospital report<input id="fpdf" type="file" accept="application/pdf,image/*" hidden></label><label class="btn alt" style="text-align:center">Take photo of report<input id="fcam" type="file" accept="image/*" capture="environment" hidden></label></div>
+<div id="hempty"><div class="logo">✻</div><h1>How are you feeling?</h1><p style="margin-top:8px">Type your problem below, or send your hospital report with the buttons above (PDF or photo).</p><p style="margin-top:14px">Guidance only, not a diagnosis. Always check medicine labels and ask a pharmacist.</p></div>
+<div id="hout"></div>
+</section>
+</div>
+
+<div class="comp" id="comp">
+<span id="aist" class="tag hide"></span>
+<div class="box">
+<textarea id="q" rows="1" placeholder="Ask anything"></textarea>
+<div class="bar">
+<label class="ic" title="Add a report (PDF or photo)">+<input id="fchat" type="file" accept="application/pdf,image/*" hidden></label>
+<span class="pill" id="pill">Universal AI</span>
+<button class="send" id="run" type="button" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</div></div></div>
+
+<nav class="nav"><div class="in" id="tabs">
+<button class="on" data-t="ai" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+<button data-t="health" aria-label="Health"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.3 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></button>
+</div></nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+let tab='ai';
+function goTab(t){tab=t;for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.t===t);
+ for(const x of['ai','health'])$(x).classList.toggle('hide',x!==t);
+ $('q').placeholder=t==='ai'?'Ask anything':'Tell your problem: fever, headache...';
+ $('pill').textContent=t==='ai'?'Universal AI':'Health helper';window.scrollTo(0,0)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.t)};
+$('q').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,120)+'px'};
+
+/* ---------- API key ---------- */
+try{$('key').value=localStorage.getItem('uat_key')||''}catch{}
+$('mk').onclick=()=>{const b=new Uint8Array(18);crypto.getRandomValues(b);
+ const k='uat_offline_'+[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+ $('key').value=k;try{localStorage.setItem('uat_key',k)}catch{}};
+$('cp').onclick=async()=>{const v=$('key').value;if(!v)return;
+ try{await navigator.clipboard.writeText(v)}catch{$('key').select();document.execCommand('copy')}
+ $('cp').textContent='Copied!';setTimeout(()=>$('cp').textContent='Copy',1800)};
+
+/* ---------- AI tool ---------- */
+/* Paste your Railway link here after deploying, e.g. https://my-app.up.railway.app */
+const BACKEND_URL=location.origin;
+let sample=null;try{claude.use('sample').then(s=>{sample=s}).catch(()=>{})}catch{}
+async function askBackend(q){
+ if(!BACKEND_URL)return null;
+ try{const r=await fetch(BACKEND_URL.replace(/\/$/,'')+'/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q,mode:'auto'})});
+  const j=await r.json().catch(()=>({}));return j.response||null}catch{return null}}
+const BUILD=/\b(build|create|make|generate)\b.*\b(app|website|web ?site)\b/i;
+function scaffold(name,desc,pwa){
+ const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app';
+ const f={'src/pages/Index.tsx':`export default function Index() {\n  return (\n    <main className="p-6 max-w-4xl mx-auto">\n      <h1 className="text-3xl font-bold">${name.replace(/[<>{}`]/g,'')}</h1>\n      <p className="mt-2 text-gray-600">${desc.replace(/[<>{}`]/g,'')}</p>\n    </main>\n  );\n}\n`,
+ 'package.json':JSON.stringify({name:slug,version:'0.1.0',dependencies:{react:'^18.3.0'}},null,2),
+ 'README.md':`# ${name}\n\n${desc}\n`};
+ if(pwa)f['public/sw.js']="const C='app-v1';\nself.addEventListener('install',()=>self.skipWaiting());\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});\n";
+ return f}
+$('run').onclick=async()=>{
+ const q=$('q').value.trim();if(!q)return;
+ $('q').value='';$('q').style.height='';
+ if(tab==='health'){$('hempty').classList.add('hide');$('hout').append(el('div',q,'u'));await triage(q.toLowerCase());window.scrollTo(0,document.body.scrollHeight);return}
+ $('empty').classList.add('hide');
+ const out=$('aiout');out.append(el('div',q,'u'));
+ const down=()=>window.scrollTo(0,document.body.scrollHeight);
+ if(BUILD.test(q)){const f=scaffold(q.length>40?'My App':q,q,true);const w=el('div',null,'a');w.append(el('p','Here are your starter files:'));
+  for(const[n,c]of Object.entries(f)){const d=el('details',null,'card');d.append(el('summary',n),el('pre',c));w.append(d)}out.append(w);down();return}
+ const st=$('aist');st.textContent='Thinking...';st.classList.remove('hide');$('run').disabled=true;
+ const box=el('div',null,'a');out.append(box);down();
+ try{
+  const b=await askBackend(q);
+  if(b!==null){box.textContent=b}
+  else if(sample){await sample(q,{onText:({text})=>{box.textContent=text;down()},cache:false})}
+  else{box.textContent='AI is not connected. Set BACKEND_URL to your server link.'}
+ }catch(e){box.textContent='Could not get an answer: '+(e.message||e.code||'error')}
+ finally{st.classList.add('hide');$('run').disabled=false;down()}};
+
+/* ---------- Health ---------- */
+const EMERG=['ambulance','emergency','accident','chest pain','shortness of breath','difficulty breathing','left arm pain','fainting','unconscious','stroke','heavy bleeding','bleeding','heart attack','sos','एम्बुलेंस','आपातकाल','सीने में दर्द','అంబులెన్స్','అత్యవసరం','ఛాతి నొప్పి'];
+const has=(t,k)=>/^[\x00-\x7f]+$/.test(k)?new RegExp('(?<![a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])').test(t):t.includes(k);
+const CONDS=[
+{c:'Possible serious emergency (heart, breathing or injury)',em:true,kw:EMERG,otc:[]},
+{c:'Viral fever / cold / throat infection',kw:['fever','cold','cough','sore throat','body pain','headache','chills','flu','runny nose','sneezing'],otc:[['Paracetamol','Fever, headache and body pain','Follow the label dose'],['Cetirizine','Runny nose and sneezing','May cause sleepiness'],['Warm water gargles and steam','Throat and nose relief','Safe supportive care']]},
+{c:'Stomach acidity / gastritis',kw:['stomach pain','acidity','heartburn','nausea','bloating','indigestion','gastric'],otc:[['Antacid syrup','Heartburn and gas','After meals, per label'],['Pantoprazole','Reduces stomach acid','Ask a pharmacist first']]},
+{c:'Loose motions / dehydration',kw:['diarrhea','loose motions','vomiting','dehydration'],otc:[['ORS (oral rehydration salts)','Replaces fluids and salts','Sip often through the day']]},
+{c:'Body, joint or muscle pain',kw:['back pain','joint pain','muscle pain','toothache','leg pain','neck pain','period pain','knee pain'],otc:[['Paracetamol','Pain relief','Follow the label dose'],['Warm compress and rest','Eases muscle and joint pain','Safe supportive care']]},
+{c:'Allergy / skin rash',kw:['allergy','rash','itching','itchy','hives'],otc:[['Cetirizine','Allergy and itching','May cause sleepiness'],['Calamine lotion','Soothes itchy skin','Apply on the skin only']]},
+{c:'General weakness / feeling unwell',kw:['unhealthy','un healthy','not well','unwell','sick','tired','weak','weakness','fatigue','dizzy','dizziness'],otc:[['ORS (oral rehydration salts)','Helps with weakness and dehydration','Sip often'],['Rest, water and a proper meal','Most tiredness improves with this','Check your temperature']]}];
+const GENERAL=CONDS[CONDS.length-1];
+const FLAGS='Go to a hospital if: fever above 39°C (102°F), symptoms last more than 3 days, trouble breathing, severe pain, constant vomiting, or you feel much worse.';
+let pos={lat:0,lon:0,live:false};
+function getPos(){return new Promise(res=>{if(!navigator.geolocation)return res(pos);
+ navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lon:p.coords.longitude,live:true};res(pos)},()=>res(pos),{timeout:6000,maximumAge:60000})})}
+const maps=q=>pos.live?`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${pos.lat},${pos.lon},14z`:`https://www.google.com/maps/search/${encodeURIComponent(q+' near me')}`;
+const lk=(txt,q)=>{const a=el('a',txt,'btn alt');a.href=maps(q);a.target='_blank';a.rel='noopener';a.style.cssText='display:block;text-align:center;text-decoration:none';return a};
+async function triage(t){
+ const out=el('div',null,'a');$('hout').append(out);
+ await getPos();
+ const em=CONDS[0].kw.some(k=>has(t,k));
+ let hit=em?[CONDS[0]]:CONDS.slice(1).filter(c=>c.kw.some(k=>has(t,k)));
+ const matched=hit.length>0;if(!matched)hit=[GENERAL];
+ const age=$('age').value===''?null:+$('age').value;
+ const alg=$('alg').value.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+ const seen=new Set();let meds=[];
+ for(const c of hit)for(const m of c.otc)if(!seen.has(m[0])){seen.add(m[0]);meds.push(m)}
+ meds=meds.filter(m=>!alg.some(a=>(m[0]+' '+m[1]).toLowerCase().includes(a)));
+ let note='';
+ if(em)meds=[];
+ else if(age!==null&&age<12){meds=[];note='For children under 12, do not give medicine on your own. Please see a children\'s doctor for the right dose.'}
+ else if(age!==null&&age<18)note='You are under 18: ask a parent or a pharmacist for the right dose before taking any medicine.';
+ if(em){const a=el('div',null,'alert');a.append(el('h2','Serious symptoms. Call 108 or go to the nearest emergency room now.'));
+  const l=el('a','Call 108 now','sos');l.href='tel:108';l.target='_top';a.append(l);out.append(a)}
+ const m=el('div',null,'card');m.append(el('p','Possible cause'),el('h2',hit.map(c=>c.c).join(' + ')));out.append(m);
+ if(!matched)out.append(el('div','I could not match your words exactly. Add details like fever, cough, headache, stomach pain or rash for better advice.','card'));
+ if(note)out.append(el('div',note,'card'));
+ if(meds.length){const d=el('div',null,'card');d.append(el('h2','Medicines you can ask a pharmacist about'));
+  for(const x of meds)d.append(el('p',x[0]+' — '+x[1]+' ('+x[2]+')'));
+  d.append(el('p','Not a prescription. Read the label and check with a pharmacist.'));out.append(d)}
+ if(!em)out.append(el('div',FLAGS,'card'));
+ const h=el('div',null,'card');h.style.gap='8px';
+ h.append(el('h2','Nearest hospitals'),el('p',pos.live?'Using your live location.':'Live location is blocked in this view, so Google Maps will use your phone location when it opens.'));
+ h.append(lk('Hospitals near me','hospital'),lk('Government hospitals','government hospital'),lk('Emergency rooms (24 hours)','emergency hospital 24 hours'),lk('Pharmacies','pharmacy'));
+ out.append(h)}
+
+/* ---------- Lab / hospital reports ---------- */
+function renderLab(items){const out=el('div',null,'a');$('hout').append(out);let bad=0,n=0;
+ for(const it of items){const{n:name,v,u,lo,hi}=it;if([v,lo,hi].some(x=>typeof x!=='number'||Number.isNaN(x)))continue;
+  const f=v<lo?'LOW':v>hi?'HIGH':'NORMAL';n++;if(f!=='NORMAL')bad++;
+  const c=el('div',null,'card');const t=el('div');t.style.cssText='display:flex;justify-content:space-between;gap:8px';
+  t.append(el('h2',String(name)),el('span',f,'tag '+f));c.append(t,el('p',`${v} ${u||''} (reference ${lo}–${hi})`));out.append(c)}
+ out.prepend(el('div',n?(bad?`${bad} of ${n} value(s) are outside the reference range`:'All values are within the reference range'):'No results with a reference range were found.','card'))}
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+async function imgToBlob(file){const bm=await createImageBitmap(file);const sc=Math.min(1,1600/Math.max(bm.width,bm.height));
+ const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return toBlob(c)}
+const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)});
+async function pdfToBlobs(file){
+ if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+ const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const blobs=[];
+ for(let i=1;i<=Math.min(doc.numPages,4);i++){const pg=await doc.getPage(i);const vp=pg.getViewport({scale:1.6});
+  const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+  await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;blobs.push(await toBlob(c))}
+ return blobs}
+const LABPROMPT='These images are a medical lab report. Extract every test that has a numeric result AND a reference range printed in the report. Return ONLY a JSON array, no other text: [{"name":"","value":0,"unit":"","min":0,"max":0}]. Use the report\'s own reference range. For ranges like "<200" use min 0 and max 200; for ">40" use min 40 and a max of 100000. Skip tests with no numeric value or no range.';
+async function readReport(file){
+ if(!file)return;$('hempty').classList.add('hide');
+ const th=$('hout');th.append(el('div','Report: '+file.name,'u'));
+ const box=el('div',null,'a');th.append(box);
+ const say=m=>{box.textContent=m;window.scrollTo(0,document.body.scrollHeight)};
+ if(!sample){
+   try{
+    say('Reading your report...');
+    const blobs=file.type==='application/pdf'?await pdfToBlobs(file):[await imgToBlob(file)];
+    const dataUrls=await Promise.all(blobs.map(b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})));
+    const r=await fetch('/api/ai/lab-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images:dataUrls})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!Array.isArray(j.items)||!j.items.length){say(j.error||'Could not read this file. Try a clear photo.');return}
+    say('Here is what I found. Please compare it with your original report and show it to a doctor.');
+    renderLab(j.items.map(x=>({n:x.name,v:+x.value,u:x.unit,lo:+x.min,hi:+x.max})));
+    window.scrollTo(0,document.body.scrollHeight);return;
+   }catch(e){say('Could not read this file. Try a clear photo of the report.');return}
+  }
+ try{
+  say('Reading your report...');
+  const blobs=file.type==='application/pdf'?await pdfToBlobs(file):[await imgToBlob(file)];
+  const lim=await sample.limits();
+  if(!lim.images){say('Photo reading is not available here.');return}
+  const list=await sample.json(LABPROMPT,{images:blobs,cache:false});
+  if(!Array.isArray(list)||!list.length){say('I could not find test values in this file. Try a clearer photo.');return}
+  say('Here is what I found. Please compare it with your original report and show it to a doctor.');
+  renderLab(list.map(x=>({n:x.name,v:+x.value,u:x.unit,lo:+x.min,hi:+x.max})));
+  window.scrollTo(0,document.body.scrollHeight)
+ }catch(e){say('Could not read this file. Try a clear photo of the report.')}}
+for(const id of['fpdf','fcam'])$(id).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)readReport(f)};
+$('fchat').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;goTab('health');readReport(f)};
+</script>
+</body>
+</html>
