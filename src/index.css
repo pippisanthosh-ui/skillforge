@@ -433,3 +433,54 @@ body::after {
   margin-bottom: 8px;
 }
 
+
+/* ---- New motion layer ---- */
+@keyframes sf-slide-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sf-rise {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sf-bg-drift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes sf-shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(260%) skewX(-20deg); }
+}
+body { background-size: 220% 220%; animation: sf-bg-drift 28s ease-in-out infinite; }
+header.sticky { animation: sf-slide-down 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+main > * { animation: sf-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+main form > * { animation: sf-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+main form > *:nth-child(1) { animation-delay: 0.08s; }
+main form > *:nth-child(2) { animation-delay: 0.16s; }
+main form > *:nth-child(3) { animation-delay: 0.24s; }
+main form > *:nth-child(4) { animation-delay: 0.32s; }
+main form > *:nth-child(5) { animation-delay: 0.4s; }
+button:not(:disabled) {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+button:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.06); }
+button:not(:disabled):active { transform: translateY(0) scale(0.97); }
+form button[type="submit"]:not(:disabled) { position: relative; overflow: hidden; }
+form button[type="submit"]:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: sf-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+input, textarea, select { transition: box-shadow 0.2s ease, transform 0.2s ease; }
+input:focus, textarea:focus, select:focus { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) {
+  body, header.sticky, main > *, main form > *, form button[type="submit"]::after {
+    animation: none !important;
+  }
+  button, input { transition: none !important; }
+}
