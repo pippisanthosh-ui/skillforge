@@ -155,7 +155,12 @@ export function TeacherPortal({
   const rosterSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (classSession) {
+    // Skip the auto-created placeholder session so the form starts blank and a
+    // report is never addressed to the fake teacher@example.com by accident.
+    const isPlaceholder =
+      classSession?.teacherName === 'Teacher' &&
+      classSession?.teacherEmail === 'teacher@example.com';
+    if (classSession && !isPlaceholder) {
       setTeacherName(classSession.teacherName);
       setSubject(classSession.subject);
       setTeacherEmail(classSession.teacherEmail);
